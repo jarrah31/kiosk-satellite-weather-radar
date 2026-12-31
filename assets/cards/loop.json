@@ -1,0 +1,1 @@
+{"type":"texture","renderer":"loop","height":"=clamp(config.popup_height ?? 350, 200, 800)","args":{"latitude":"=(config.use_ha_location ?? false) ? attr('zone.home', 'latitude') : (config.latitude ?? '')","longitude":"=(config.use_ha_location ?? false) ? attr('zone.home', 'longitude') : (config.longitude ?? '')","zoom":"=config.popup_zoom ?? 9"}}

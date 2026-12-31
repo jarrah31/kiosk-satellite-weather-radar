@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "weather-radar",
+  "name": "Weather Radar",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.44",
+  "entryClass": "local.radar.WeatherRadar",
+  "description": "Local rainfall radar with configurable coordinates and a one-hour loop in a native popup.",
+  "author": "jarrah31",
+  "license": "Apache-2.0",
+  "capabilities": ["dashboard.card"],
+  "settings": [],
+  "commands": [],
+  "dashboard": {
+    "cards": [{
+      "key": "radar",
+      "name": "Weather Radar",
+      "icon": "mdi:weather-rainy",
+      "group": "information",
+      "template": "cards/radar.json",
+      "popup": {"template": "cards/loop.json", "name": "Rain radar · Past hour", "icon": "mdi:weather-rainy"},
+      "size": {"columns": 12, "rows": "auto"},
+      "settings": [
+        {"key": "use_ha_location", "type": "switch", "name": "HA location (ignores manual coordinates)", "default": false},
+        {"key": "latitude", "type": "text", "name": "Manual latitude", "placeholder": "Used when Home Assistant location is off"},
+        {"key": "longitude", "type": "text", "name": "Manual longitude", "placeholder": "Used when Home Assistant location is off"},
+        {"key": "card_zoom", "type": "number", "name": "Card zoom", "min": 3, "max": 12, "step": 1, "default": 9},
+        {"key": "popup_zoom", "type": "number", "name": "Popup zoom", "min": 3, "max": 12, "step": 1, "default": 9},
+        {"key": "popup_height", "type": "number", "name": "Popup map height (px)", "min": 200, "max": 800, "step": 25, "default": 350}
+      ]
+    }]
+  }
+}

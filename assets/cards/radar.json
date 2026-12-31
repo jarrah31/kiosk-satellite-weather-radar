@@ -1,0 +1,17 @@
+{
+  "type": "stack",
+  "height": 225,
+  "let": {
+    "lat": "=(config.use_ha_location ?? false) ? attr('zone.home', 'latitude') : (config.latitude ?? '')",
+    "lon": "=(config.use_ha_location ?? false) ? attr('zone.home', 'longitude') : (config.longitude ?? '')",
+    "zoom": "=config.card_zoom ?? 9",
+    "preview_key": "='' + (lat ?? '') + '|' + (lon ?? '') + '|' + zoom",
+    "editor_map": "=data.editor_maps[preview_key]"
+  },
+  "children": [
+    {"type": "image", "src": "=editor_map.url ?? 'asset:radar-preview.png'", "fit": "cover", "position": {"left": 0, "right": 0, "top": 0, "bottom": 0}},
+    {"type": "box", "visible": "=editor_map != null", "position": {"left": 6, "right": 6, "top": 6}, "padding": 4, "radius": 4, "fill": "#16212CE6", "child": {"type": "text", "text": "=editor_map.label", "size": 13, "color": "#F4F8FC"}},
+    {"type": "box", "visible": "=editor_map != null", "position": {"left": 6, "right": 6, "bottom": 6}, "padding": 4, "radius": 4, "fill": "#16212CE6", "child": {"type": "text", "text": "=editor_map.credits", "size": 10, "color": "#F4F8FC"}},
+    {"type": "texture", "renderer": "weather", "position": {"left": 0, "right": 0, "top": 0, "bottom": 0}, "args": {"latitude": "=lat", "longitude": "=lon", "zoom": "=zoom", "preview_key": "=preview_key"}}
+  ]
+}
