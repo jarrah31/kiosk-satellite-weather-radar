@@ -4,7 +4,7 @@ See the latest available rainfall radar on your native Kiosk Satellite dashboard
 
 ## Screenshots
 
-<img src="https://raw.githubusercontent.com/jarrah31/kiosk-satellite-weather-radar/main/docs/screenshots/radar-card.png" alt="Radar card on a dashboard" width="240">
+![Radar card on a dashboard](https://raw.githubusercontent.com/jarrah31/kiosk-satellite-weather-radar/main/docs/screenshots/radar-card.png)
 
 ![Popup playing the past hour of radar](https://raw.githubusercontent.com/jarrah31/kiosk-satellite-weather-radar/main/docs/screenshots/radar-popup.png)
 
